@@ -1,0 +1,52 @@
+# Phase IV: navigation in unseen labyrinths. Registered in docs/PHASE_IV_PROTOCOL.md.
+# Changing anything below after the protocol freeze requires a logged amendment.
+
+environment:
+  budget_factor: 8.0          # rollouts are truncated at 8 actions per free cell
+  betas: [0.5, 0.75, 1.0, 1.25, 1.5, 2.0, 4.0, 8.0]   # normalized budgets read off afterwards
+  primary_slip: 0.05          # silent turn-slip probability of the primary condition
+  dropout: 0.05               # per-cell view dropout (as in Phases I-III)
+
+# Maze sets. Seeds are offset * 10^7 + index * 100 + attempt; all sets are deduplicated
+# (up to the 8 grid symmetries) against each other and against every Phase I-III maze.
+sets:
+  train:       {n: 300, gens: [dfs, prim, loopy], sizes: [9, 15, 21], offset: 20}
+  val:         {n: 60,  gens: [dfs, prim, loopy], sizes: [9, 15, 21], offset: 21}
+  dev_struct:  {n: 20,  gens: [rooms],            sizes: [15, 21],    offset: 22}
+  dev_large:   {n: 12,  gens: [dfs, prim, loopy], sizes: [31],        offset: 23}
+  test_id:     {n: 90,  gens: [dfs, prim, loopy], sizes: [9, 15, 21], offset: 24, test: true}
+  test_struct: {n: 45,  gens: [rooms],            sizes: [15, 21],    offset: 25, test: true}
+  test_large:  {n: 30,  gens: [dfs, prim, loopy], sizes: [31],        offset: 26, test: true}
+  test_xl:     {n: 12,  gens: [dfs, prim, loopy], sizes: [51],        offset: 27, test: true}
+
+baselines:
+  utility_grid:               # handcrafted utility rule: cost - w_gain*unknown - w_far*far + w_turn*turns
+    w_gain: [0.0, 0.5, 1.0]
+    w_far: [0.0, 0.25, 0.5, 1.0]
+    w_turn: [0.0, 1.0]
+  utility_tuning_mazes: 150   # first 150 training mazes
+  budget_target_success: 0.6  # primary budget: beta whose val success for the strongest handcrafted policy is closest
+
+mapping:
+  verify_agreement: 0.9       # a loop closure is accepted only if aligned views agree on >= 90% of known cells
+
+# Neural Spatial Explorer (frontier ranker) variants.
+#   teacher: privileged = exit-aware cost labels (training-time only); matched = imitate the strongest handcrafted policy
+#   memory:  null = persistent belief map; K = cells not observed for K steps are forgotten; 0 = current view only
+#   rounds:  DAgger rounds after behaviour cloning (round 0)
+models:
+  nse:         {teacher: privileged, memory: null, feature_mask: null,      rounds: 4}
+  nse_im:      {teacher: matched,    memory: null, feature_mask: null,      rounds: 2}
+  nse_m30:     {teacher: privileged, memory: 30,   feature_mask: null,      rounds: 3}
+  nse_m0:      {teacher: privileged, memory: 0,    feature_mask: null,      rounds: 3}
+  nse_nostart: {teacher: privileged, memory: null, feature_mask: [3, 4, 5], rounds: 3}
+
+training:
+  seeds: [0, 1, 2]
+  hidden: 64
+  epochs: 40
+  patience: 6
+  lr: 0.001
+  batch: 256
+  weight_decay: 0.0001
+  target_temperature: 2.0     # soft target = softmax(-(cost - min cost) / temperature)

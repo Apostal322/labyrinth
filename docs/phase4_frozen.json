@@ -1,0 +1,48 @@
+{
+  "strongest_handcrafted": "utility_tuned",
+  "utility_weights": {
+    "w_gain": 0.5,
+    "w_far": 0.5,
+    "w_turn": 1.0
+  },
+  "primary_budget": 1.25,
+  "pose_for_policy_study": "vo",
+  "nse": {
+    "nse": {
+      "0": 4,
+      "1": 3,
+      "2": 1
+    },
+    "nse_im": {
+      "0": 2,
+      "1": 2,
+      "2": 2
+    },
+    "nse_m30": {
+      "0": 1,
+      "1": 2,
+      "2": 2
+    },
+    "nse_m0": {
+      "0": 2,
+      "1": 2
+    },
+    "nse_nostart": {}
+  },
+  "runs_not_completed_within_compute_limit": [
+    "nse_m0_s2",
+    "nse_nostart_s0",
+    "nse_nostart_s1",
+    "nse_nostart_s2"
+  ],
+  "final_nse": "nse",
+  "final_nse_val_steps_norm": {
+    "nse": 1.203698105843177,
+    "nse_im": 1.2726801116658477
+  },
+  "final_rule": "of nse (privileged teacher, DAgger) and nse_im (matched expert): lowest seed-mean validation steps/n",
+  "config_sha256": "56f8804077615fa6f8cb67d83cf65f4dfa97784b94278418ec9b934224a0be60",
+  "manifest_sha256": "b139c2a6dee47e60241e2b7888b2a1feb688481cc128ccc36d9aab4aa5b097fa",
+  "verify": 0.9,
+  "frozen_at": "2026-11-10 07:52:39"
+}

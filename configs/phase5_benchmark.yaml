@@ -1,0 +1,44 @@
+# LABYRINTH Phase V - LABYRINTH-Bench v2: maze sets, conditions and dataset layout.
+# Registered 2026-11-11 with part 2 of docs/PHASE_V_PROTOCOL.md, before any manifest, dataset or model existed.
+# Its SHA-256 is stored in docs/phase5_manifest.json. Do not edit; changes go through the amendment log.
+
+default_candidate: C5          # sensor and motion parameters: configs/phase5_pomdp.yaml, chosen by the gate procedure
+landmark_types: 3
+landmark_densities: [0.0, 0.05, 0.15]
+look_around: [0.05, 0.15, 0.30]   # behaviour-policy look-around rate, drawn per trajectory
+exit_mode: uniform
+
+# Conditions: which sensor / motion parameters generate a set. Unlisted fields are C5's.
+conditions:
+  nominal:      {}
+  motion_heavy: {motion: {turn_under: 0.08, turn_over: 0.05, fwd_fail: 0.08, fwd_over: 0.05, report_flip: 0.10}}
+  sense_heavy:  {sensor: {dropout: 0.20, flip_near: 0.04, flip_far: 0.12}}
+
+# offset = seed stream (development audit used 50). protected: true -> loadable only with LABYRINTH_V5_PROTECTED=1.
+sets:
+  train:     {offset: 51, protected: false, n_mazes: 1200, traj_per_maze: 2, steps: 300,  condition: nominal,
+              families: {dfs: [15, 21], prim: [15, 21], loopy: [15, 21]}}
+  val:       {offset: 52, protected: false, n_mazes: 150,  traj_per_maze: 2, steps: 300,  condition: nominal,
+              families: {dfs: [15, 21], prim: [15, 21], loopy: [15, 21]}}
+  val_long:  {offset: 53, protected: false, n_mazes: 30,   traj_per_maze: 1, steps: 1500, condition: nominal,
+              families: {dfs: [15, 21], prim: [15, 21], loopy: [15, 21]}}
+  pt_id:     {offset: 60, protected: true,  n_mazes: 600,  traj_per_maze: 1, steps: 300,  condition: nominal,
+              families: {dfs: [15, 21], prim: [15, 21], loopy: [15, 21]}}
+  pt_struct: {offset: 61, protected: true,  n_mazes: 200,  traj_per_maze: 1, steps: 300,  condition: nominal,
+              families: {rooms: [15, 21], tiled: [13, 19]}}
+  pt_large:  {offset: 62, protected: true,  n_mazes: 200,  traj_per_maze: 1, steps: 600,  condition: nominal,
+              families: {dfs: [31], prim: [31], loopy: [31]}}
+  pt_long:   {offset: 63, protected: true,  n_mazes: 200,  traj_per_maze: 1, steps: 1500, condition: nominal,
+              families: {dfs: [15, 21], prim: [15, 21], loopy: [15, 21]}}
+  pt_motion: {offset: 64, protected: true,  n_mazes: 200,  traj_per_maze: 1, steps: 300,  condition: motion_heavy,
+              families: {dfs: [15, 21], prim: [15, 21], loopy: [15, 21]}}
+  pt_sense:  {offset: 65, protected: true,  n_mazes: 200,  traj_per_maze: 1, steps: 300,  condition: sense_heavy,
+              families: {dfs: [15, 21], prim: [15, 21], loopy: [15, 21]}}
+
+# Equal-size training subsets for H5 (drawn from `train`, by trajectory order within family).
+subsets:
+  mix800: {dfs: 267, prim: 267, loopy: 266}
+  dfs800: {dfs: 800}
+
+data_root: data/labyrinth_v5
+dataset_version: 1

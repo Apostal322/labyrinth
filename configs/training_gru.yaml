@@ -1,0 +1,24 @@
+# E2: CNN + GRU over a causal 8-frame window with proprioception (same data, loss, budget).
+name: gru
+seed: 0
+data:
+  root: data
+  name: labyrinth_v1
+model:
+  kind: gru
+  window: 8
+  encoder: {width: 32, feat_dim: 128, emb_dim: 64, hidden: 128}
+training:
+  device: cuda        # falls back to CPU if CUDA is unavailable
+  num_threads: 4
+  batch_pairs: 48
+  steps_per_epoch: 250
+  max_epochs: 8   # 2000 steps x 48 pairs, identical for CNN and GRU
+  max_minutes: 6.0      # wall-clock guard (approved budget: <= ~5 min per run)
+  patience: 3           # early stopping on validation AP
+  lr: 0.001
+  weight_decay: 0.0001
+  grad_clip: 1.0
+  revisit_frac: 0.5
+  val_pairs: 8000
+  val_trajs: 30         # validation pairs restricted to the first 30 val mazes

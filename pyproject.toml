@@ -1,0 +1,48 @@
+[project]
+name = "labyrinth"
+version = "0.1.0"
+description = "LABYRINTH: Learning to Map, Remember, and Navigate Unseen Worlds — learned place recognition and topological mapping from partial egocentric views."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    # pinned to the versions validated on the development machine
+    "numpy==2.5.4",
+    "scipy==1.18.1",
+    "torch==2.14.1",
+    "gymnasium==1.4.0",
+    "scikit-learn==1.9.1",
+    "pandas==3.0.6",
+    "matplotlib==3.11.2",
+    "pyyaml==6.0.3",
+    "tensorboard==2.21.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+labyrinth = "labyrinth.cli:main"
+
+# GTX 1050 Ti (sm_61) + driver 560 -> CUDA 12.6 wheels; CPU works with the same wheel.
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu126" }
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["labyrinth*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "slow: long-running tests (excluded by default)",
+    "gpu: requires CUDA (excluded by default)",
+]
+addopts = "-m 'not slow and not gpu'"

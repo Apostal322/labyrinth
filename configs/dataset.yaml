@@ -1,0 +1,59 @@
+# Phase I dataset. Split at the maze-instance level; seeds are disjoint per split and
+# held-out mazes are deduplicated against all earlier mazes (up to 8 symmetries).
+name: labyrinth_v1
+view: 7                  # egocentric window (cells)
+steps_per_free_cell: 3.0 # trajectory length = ceil(3 * free cells), capped below
+max_steps_per_traj: 1500
+look_prob: 0.2           # prob. of an in-place look-around at each arrival
+turn_slip_prob: 0.0      # exact odometry by default
+
+splits:
+  train:
+    n_mazes: 240
+    generators: [dfs, prim, loopy]
+    sizes: [9, 15]
+    themes: [0, 1, 2, 3]
+    landmark_densities: [0.0, 0.05, 0.15]
+  val:              # model selection + threshold calibration
+    n_mazes: 60
+    generators: [dfs, prim, loopy]
+    sizes: [9, 15]
+    themes: [0, 1, 2, 3]
+    landmark_densities: [0.0, 0.05, 0.15]
+  test_id:          # new mazes, training distribution (also sliced by landmark density for E3)
+    n_mazes: 60
+    generators: [dfs, prim, loopy]
+    sizes: [9, 15]
+    themes: [0, 1, 2, 3]
+    landmark_densities: [0.0, 0.05, 0.15]
+  test_struct:      # held-out generator family (rooms with repeated geometry)
+    n_mazes: 48
+    generators: [rooms]
+    sizes: [15]
+    themes: [0, 1, 2, 3]
+    landmark_densities: [0.0, 0.05, 0.15]
+  test_size:        # larger mazes than any training maze
+    n_mazes: 36
+    generators: [dfs, prim, loopy]
+    sizes: [21, 31]
+    themes: [0, 1, 2, 3]
+    landmark_densities: [0.0, 0.05, 0.15]
+  test_appearance:  # unseen visual themes (colours + textures)
+    n_mazes: 60
+    generators: [dfs, prim, loopy]
+    sizes: [9, 15]
+    themes: [4, 5]
+    landmark_densities: [0.0, 0.05, 0.15]
+  test_odom_noise:  # E5: noisy odometry (turn slips) for the dead-reckoning comparison
+    n_mazes: 30
+    generators: [dfs, prim, loopy]
+    sizes: [15]
+    themes: [0, 1, 2, 3]
+    landmark_densities: [0.0, 0.05, 0.15]
+    turn_slip_prob: 0.05
+
+# Sensor model used when rendering frames (all splits).
+noise:
+  dropout: 0.05
+  brightness: 0.15
+  pixel_std: 0.03

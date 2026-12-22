@@ -1,0 +1,35 @@
+# Phase II dataset: motion-noise variants derived from labyrinth_v1 (paired design) plus one
+# new long-trajectory split. Mechanism A = silent turn slips (turn_slip), B = moved-flag
+# misreports (moved_flip). See docs/PHASE_II_DESIGN.md section 3.
+name: labyrinth_v2
+base: labyrinth_v1
+seed: 2026
+
+new_base:
+  test_long:            # long trajectories through repeated structure
+    n_mazes: 24
+    generators: [rooms, loopy]
+    sizes: [21]
+    themes: [0, 1, 2, 3]
+    landmark_densities: [0.0, 0.05, 0.15]
+    steps_per_free_cell: 6.0
+    max_steps_per_traj: 3000
+
+derived:
+  train_p01: {base_split: train, turn_slip: 0.01}
+  train_p03: {base_split: train, turn_slip: 0.03}
+  train_p05: {base_split: train, turn_slip: 0.05}
+  train_p10: {base_split: train, turn_slip: 0.10}
+  val_p05: {base_split: val, turn_slip: 0.05}
+  test_id_p00: {base_split: test_id, turn_slip: 0.0}
+  test_id_p01: {base_split: test_id, turn_slip: 0.01}
+  test_id_p03: {base_split: test_id, turn_slip: 0.03}
+  test_id_p05: {base_split: test_id, turn_slip: 0.05}
+  test_id_p10: {base_split: test_id, turn_slip: 0.10}
+  test_id_p15: {base_split: test_id, turn_slip: 0.15}
+  test_struct_p05: {base_split: test_struct, turn_slip: 0.05}
+  test_size_p05: {base_split: test_size, turn_slip: 0.05}
+  test_appearance_p05: {base_split: test_appearance, turn_slip: 0.05}
+  test_flip_q05: {base_split: test_id, moved_flip: 0.05}
+  test_long_p05: {base_split: test_long, turn_slip: 0.05}
+  test_odom_native: {base_split: test_odom_noise, native: true}

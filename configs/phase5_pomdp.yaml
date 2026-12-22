@@ -1,0 +1,68 @@
+# LABYRINTH Phase V - Labyrinth-POMDP benchmark validation (docs/PHASE_V_PROTOCOL.md, part 1).
+# Registered 2026-11-11 before any measurement. Amended once (A1, same day, after the first audit):
+# candidates C5-C7 and the gates.A1 block were added; nothing registered earlier was changed.
+
+environment:
+  view: 7                 # egocentric window (cells); the sensor range is at most 3
+  landmark_types: 3
+
+# Candidate configurations, in the order of the protocol. `default` is filled in by the gate decision.
+candidates:
+  C0:
+    sensor: {fov_deg: 360, range: 3, dropout: 0.05, flip_near: 0.0, flip_far: 0.0, landmark_miss: 0.0, blackout: 0.0}
+    motion: {turn_under: 0.05, turn_over: 0.0, fwd_fail: 0.0, fwd_over: 0.0, report_flip: 0.0}
+  C1:
+    sensor: {fov_deg: 120, range: 3, dropout: 0.10, flip_near: 0.02, flip_far: 0.06, landmark_miss: 0.2, blackout: 0.02}
+    motion: {turn_under: 0.05, turn_over: 0.03, fwd_fail: 0.05, fwd_over: 0.03, report_flip: 0.05}
+  C2:
+    sensor: {fov_deg: 90, range: 3, dropout: 0.10, flip_near: 0.02, flip_far: 0.06, landmark_miss: 0.2, blackout: 0.02}
+    motion: {turn_under: 0.05, turn_over: 0.03, fwd_fail: 0.05, fwd_over: 0.03, report_flip: 0.05}
+  C3:
+    sensor: {fov_deg: 90, range: 3, dropout: 0.10, flip_near: 0.03, flip_far: 0.10, landmark_miss: 0.2, blackout: 0.02}
+    motion: {turn_under: 0.08, turn_over: 0.05, fwd_fail: 0.08, fwd_over: 0.05, report_flip: 0.10}
+  C4:
+    sensor: {fov_deg: 60, range: 3, dropout: 0.10, flip_near: 0.02, flip_far: 0.06, landmark_miss: 0.2, blackout: 0.02}
+    motion: {turn_under: 0.05, turn_over: 0.03, fwd_fail: 0.05, fwd_over: 0.03, report_flip: 0.05}
+  # Added by protocol amendment A1 (flank rule; see docs/PHASE_V_PROTOCOL.md).
+  C5:
+    sensor: {fov_deg: 90, range: 3, flanks: true, dropout: 0.10, flip_near: 0.02, flip_far: 0.06, landmark_miss: 0.2, blackout: 0.02}
+    motion: {turn_under: 0.05, turn_over: 0.03, fwd_fail: 0.05, fwd_over: 0.03, report_flip: 0.05}
+  C6:
+    sensor: {fov_deg: 60, range: 3, flanks: true, dropout: 0.10, flip_near: 0.02, flip_far: 0.06, landmark_miss: 0.2, blackout: 0.02}
+    motion: {turn_under: 0.05, turn_over: 0.03, fwd_fail: 0.05, fwd_over: 0.03, report_flip: 0.05}
+  C7:
+    sensor: {fov_deg: 90, range: 3, flanks: true, dropout: 0.10, flip_near: 0.03, flip_far: 0.10, landmark_miss: 0.2, blackout: 0.02}
+    motion: {turn_under: 0.08, turn_over: 0.05, fwd_fail: 0.08, fwd_over: 0.05, report_flip: 0.10}
+
+# Development mazes for the benchmark audit (never used as protected data).
+dev:
+  seed_offset: 50
+  mazes_per_family: 12
+  steps: 300
+  look_around: 0.08        # probability of a random turn in the behaviour policy
+  landmark_densities: [0.0, 0.05, 0.15]
+  families:
+    dfs:   {sizes: [15, 21]}
+    prim:  {sizes: [15, 21]}
+    loopy: {sizes: [15, 21]}
+    rooms: {sizes: [15, 21]}
+    tiled: {sizes: [13, 19]}
+
+estimators:
+  two_frame: {prior_free_ahead: 0.8, prior_floor: 0.5, prior_landmark: 0.1}
+  beam_slam: {beam: 48, radius: 40, logit_clip: 8.0, prior_landmark: 0.1}
+
+gates:
+  recovery_window: 20
+  lost_error_cells: 2
+  B: {max_event_recall: 0.80, max_event_recall_family: 0.90, min_lost: 0.30}
+  C: {min_map_minus_motion: 0.15, min_history_minus_two_frame: 0.10}
+  Dprime: {min_gap_to_map_filter: 0.05, min_lost: 0.10}
+  E: {map_filter_exact_range: [0.70, 0.98], min_recoverable: 0.60, min_class_share: 0.05}
+  F: {min_env_steps_per_s: 2000, min_slam_steps_per_s: 100, max_seconds: 120, max_rss_gb: 1.0}
+  # Amendment A1: place consistency (pair F1) replaces true-frame measures for map-less estimators.
+  pair_min_gap: 10
+  A1:
+    D: {min_slam_pair_f1: 0.50}
+    Dprime: {min_pair_gap_to_map_filter: 0.05}
+    E: {min_missed_but_recoverable: 0.20}

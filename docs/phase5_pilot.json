@@ -1,0 +1,31 @@
+{
+ "source": "development audit, configuration C5, 60 mazes, one trajectory each",
+ "measure": "place-consistency F1 (pair F1)",
+ "sd_of_paired_differences": {
+  "beam_slam - two_frame": 0.2646902030893594,
+  "map_filter - beam_slam": 0.23040910504558212,
+  "beam_slam - dead_reckoning": 0.22292611045154512
+ },
+ "per_maze_sd": {
+  "beam_slam": 0.2307,
+  "dead_reckoning": 0.0733,
+  "legacy_view_check": 0.0245,
+  "map_filter": 0.0201,
+  "motion_filter": 0.1699,
+  "two_frame": 0.1099
+ },
+ "planning_sd": 0.3,
+ "sizes": {
+  "200": {
+   "ci_half_width": 0.04157787873376899,
+   "detectable_80pct_power": 0.05939696961966999,
+   "navigation_success_half_width_sd0.39": 0.05405124235389969
+  },
+  "600": {
+   "ci_half_width": 0.024004999479275143,
+   "detectable_80pct_power": 0.03429285639896449,
+   "navigation_success_half_width_sd0.39": 0.031206499323057687
+  }
+ },
+ "beam_slam_catastrophic_share_f1_below_0.30": 0.05
+}

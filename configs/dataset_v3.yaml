@@ -1,0 +1,84 @@
+# Phase III dataset. New mazes only for training-long, dev-long and every PROTECTED split.
+# Protected splits are frozen (hashed) before model development; see docs/PHASE_III_PROTOCOL.md.
+name: labyrinth_v3
+base: labyrinth_v1
+seed: 3033
+
+new_base:
+  train_long:          # TRAIN ONLY: longer trajectories -> wider revisit-gap distribution
+    n_mazes: 120
+    generators: [dfs, prim, loopy]
+    sizes: [15, 21]
+    themes: [0, 1, 2, 3]
+    landmark_densities: [0.0, 0.05, 0.15]
+    steps_per_free_cell: 6.0
+    max_steps_per_traj: 2500
+  dev_long:            # DEVELOPMENT long-horizon validation
+    n_mazes: 24
+    generators: [dfs, prim, loopy, rooms]
+    sizes: [21]
+    themes: [0, 1, 2, 3]
+    landmark_densities: [0.0, 0.05, 0.15]
+    steps_per_free_cell: 6.0
+    max_steps_per_traj: 2500
+  pt_id:               # PROTECTED in-distribution base
+    n_mazes: 60
+    generators: [dfs, prim, loopy]
+    sizes: [9, 15]
+    themes: [0, 1, 2, 3]
+    landmark_densities: [0.0, 0.05, 0.15]
+  pt_long:             # PROTECTED long horizon, beyond training lengths (8 steps/cell, up to 31x31)
+    n_mazes: 24
+    generators: [dfs, prim, loopy, rooms]
+    sizes: [21, 31]
+    themes: [0, 1, 2, 3]
+    landmark_densities: [0.0, 0.05, 0.15]
+    steps_per_free_cell: 8.0
+    max_steps_per_traj: 4000
+  pt_struct:           # PROTECTED repeated-room family
+    n_mazes: 36
+    generators: [rooms]
+    sizes: [15, 21]
+    themes: [0, 1, 2, 3]
+    landmark_densities: [0.0, 0.05, 0.15]
+  pt_app:              # PROTECTED appearance: themes 6-7 never used before
+    n_mazes: 60
+    generators: [dfs, prim, loopy]
+    sizes: [9, 15]
+    themes: [6, 7]
+    landmark_densities: [0.0, 0.05, 0.15]
+
+derived:
+  # ---- training (train = v1 train base, short; train_long = new long base) ----
+  train_long_p01: {base_split: train_long, turn_slip: 0.01}
+  train_long_p03: {base_split: train_long, turn_slip: 0.03}
+  train_long_p05: {base_split: train_long, turn_slip: 0.05}
+  train_long_p10: {base_split: train_long, turn_slip: 0.10}
+  train_p00: {base_split: train, turn_slip: 0.0}
+  train_long_p00: {base_split: train_long, turn_slip: 0.0}
+  # ---- development (selection + calibration only) ----
+  dev_p00: {base_split: val, turn_slip: 0.0}
+  dev_p01: {base_split: val, turn_slip: 0.01}
+  dev_p05: {base_split: val, turn_slip: 0.05}
+  dev_p10: {base_split: val, turn_slip: 0.10}
+  dev_long_p05: {base_split: dev_long, turn_slip: 0.05}
+  dev_app_p05: {base_split: test_appearance, turn_slip: 0.05}       # themes 4-5 (Phase II, spent -> dev)
+  dev_var: {base_split: val, slip_schedule: [[0.0, 0.0], [0.5, 0.10]]}
+  # ---- PROTECTED tests (frozen before development) ----
+  pt_id_p00: {base_split: pt_id, turn_slip: 0.0, protected: true}
+  pt_id_p01: {base_split: pt_id, turn_slip: 0.01, protected: true}
+  pt_id_p03: {base_split: pt_id, turn_slip: 0.03, protected: true}
+  pt_id_p05: {base_split: pt_id, turn_slip: 0.05, protected: true}
+  pt_id_p10: {base_split: pt_id, turn_slip: 0.10, protected: true}
+  pt_id_p15: {base_split: pt_id, turn_slip: 0.15, protected: true}
+  pt_long_p05: {base_split: pt_long, turn_slip: 0.05, protected: true}
+  pt_long_p01: {base_split: pt_long, turn_slip: 0.01, protected: true}
+  pt_struct_p05: {base_split: pt_struct, turn_slip: 0.05, protected: true}
+  pt_app_p05: {base_split: pt_app, turn_slip: 0.05, protected: true}
+  pt_app_noisy_p05:    # same mazes, heavier sensor noise
+    base_split: pt_app
+    turn_slip: 0.05
+    protected: true
+    render_noise: {dropout: 0.12, brightness: 0.30, pixel_std: 0.08}
+  pt_flip_q05: {base_split: pt_id, moved_flip: 0.05, protected: true}
+  pt_var: {base_split: pt_id, slip_schedule: [[0.0, 0.0], [0.5, 0.10]], protected: true}

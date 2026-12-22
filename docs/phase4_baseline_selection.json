@@ -1,0 +1,25 @@
+{
+  "pose": "vo",
+  "utility_weights": {
+    "w_gain": 0.5,
+    "w_far": 0.5,
+    "w_turn": 1.0
+  },
+  "strongest_handcrafted": "utility_tuned",
+  "val_steps_norm": {
+    "utility_tuned": 1.2123,
+    "dfs": 1.2534,
+    "nearest": 1.2894
+  },
+  "val_success_by_budget": {
+    "0.5": 0.16666666666666666,
+    "0.75": 0.31666666666666665,
+    "1.0": 0.48333333333333334,
+    "1.25": 0.6333333333333333,
+    "1.5": 0.6833333333333333,
+    "2.0": 0.8333333333333334
+  },
+  "primary_budget": 1.25,
+  "budget_rule": "beta in {0.5..2.0} whose val success rate for the strongest handcrafted policy is closest to 0.6",
+  "seconds": 284.3
+}

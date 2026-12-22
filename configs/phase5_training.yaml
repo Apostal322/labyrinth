@@ -1,0 +1,27 @@
+# LABYRINTH Phase V - training of the localization models (docs/PHASE_V_PROTOCOL.md section 7.8).
+# Registered 2026-11-11 after the profiling run and before any training run. Its SHA-256 goes into the freeze file.
+
+model: {channels: 32, embed: 64, hidden: 128}
+
+optim:
+  lr: 0.001
+  weight_decay: 0.0001
+  batch: 16              # trajectories of 301 frames
+  grad_clip: 1.0
+  max_epochs: 60
+  patience: 8            # early stopping on validation loss
+  lr_patience: 3         # halve the learning rate after this many epochs without improvement
+  lr_factor: 0.5
+
+# Runs in priority order. If the wall-clock limit is reached, later runs stay unexecuted.
+runs:
+  nbn:        {mode: gru,       window: null, subset: null,   seeds: [0, 1, 2]}
+  nbn_2f:     {mode: two_frame, window: null, subset: null,   seeds: [0, 1, 2]}
+  nbn_mix800: {mode: gru,       window: null, subset: mix800, seeds: [0, 1, 2]}
+  nbn_dfs800: {mode: gru,       window: null, subset: dfs800, seeds: [0, 1, 2]}
+  nbn_k30:    {mode: gru,       window: 30,   subset: null,   seeds: [0]}
+  nbn_k8:     {mode: gru,       window: 8,    subset: null,   seeds: [0]}
+
+budget:
+  wall_clock_minutes: 120
+  device: cuda

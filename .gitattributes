@@ -1,0 +1,10 @@
+# Files whose SHA-256 is recorded in a freeze or audit file (docs/phase4_frozen.json,
+# experiments/phase3/frozen.json, docs/phase5_benchmark_gates.json). Git must store and check out their exact bytes:
+# no line-ending conversion, on any platform.
+configs/phase4_navigation.yaml        -text
+docs/phase4_nav_manifest.json         -text
+docs/phase3_protected_manifest.json   -text
+configs/phase5_pomdp.yaml             -text
+configs/phase5_benchmark.yaml         -text
+docs/phase5_manifest.json             -text
+configs/phase5_training.yaml          -text

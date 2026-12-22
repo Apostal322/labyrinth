@@ -1,0 +1,173 @@
+{
+  "val_steps_norm": {
+    "vo": 1.2894,
+    "dr": 1.9157,
+    "dr+A4": 2.1554,
+    "dr+B6": 2.2692,
+    "dr+A4+verify": 2.2944,
+    "dr+B6+verify": 2.3022
+  },
+  "best": "vo",
+  "selected_pose": "vo",
+  "rule": "simplest non-privileged mapping variant whose validation steps/n at 5% slips is not significantly worse than the best variant (paired maze bootstrap, 95% CI)",
+  "vs_best": {
+    "dr": {
+      "a": "dr",
+      "b": "vo",
+      "metric": "steps_norm",
+      "a_mean": 1.9156525165222669,
+      "b_mean": 1.2894138296607267,
+      "diff": 0.6262386868615405,
+      "ci_lo": 0.27672971937420526,
+      "ci_hi": 1.013781846118498,
+      "n_mazes": 60,
+      "a_better_frac": 0.2
+    },
+    "dr+A4": {
+      "a": "dr+A4",
+      "b": "vo",
+      "metric": "steps_norm",
+      "a_mean": 2.155355475491706,
+      "b_mean": 1.2894138296607267,
+      "diff": 0.8659416458309797,
+      "ci_lo": 0.3945816410258127,
+      "ci_hi": 1.3667410927639772,
+      "n_mazes": 60,
+      "a_better_frac": 0.25
+    },
+    "dr+B6": {
+      "a": "dr+B6",
+      "b": "vo",
+      "metric": "steps_norm",
+      "a_mean": 2.2691918893244796,
+      "b_mean": 1.2894138296607267,
+      "diff": 0.979778059663753,
+      "ci_lo": 0.5072117186447245,
+      "ci_hi": 1.522656909279971,
+      "n_mazes": 60,
+      "a_better_frac": 0.25
+    },
+    "dr+A4+verify": {
+      "a": "dr+A4+verify",
+      "b": "vo",
+      "metric": "steps_norm",
+      "a_mean": 2.29444934718025,
+      "b_mean": 1.2894138296607267,
+      "diff": 1.0050355175195242,
+      "ci_lo": 0.49870540620618264,
+      "ci_hi": 1.5434001883600064,
+      "n_mazes": 60,
+      "a_better_frac": 0.23333333333333334
+    },
+    "dr+B6+verify": {
+      "a": "dr+B6+verify",
+      "b": "vo",
+      "metric": "steps_norm",
+      "a_mean": 2.302166856946693,
+      "b_mean": 1.2894138296607267,
+      "diff": 1.0127530272859666,
+      "ci_lo": 0.5645527135149062,
+      "ci_hi": 1.5140625529423308,
+      "n_mazes": 60,
+      "a_better_frac": 0.23333333333333334
+    }
+  },
+  "learned_mapping_vs": {
+    "dr+A4 vs dr": {
+      "a": "dr+A4",
+      "b": "dr",
+      "metric": "steps_norm",
+      "a_mean": 2.155355475491706,
+      "b_mean": 1.9156525165222669,
+      "diff": 0.239702958969439,
+      "ci_lo": -0.22649297541834218,
+      "ci_hi": 0.7398974672246887,
+      "n_mazes": 60,
+      "a_better_frac": 0.36666666666666664
+    },
+    "dr+A4 vs vo": {
+      "a": "dr+A4",
+      "b": "vo",
+      "metric": "steps_norm",
+      "a_mean": 2.155355475491706,
+      "b_mean": 1.2894138296607267,
+      "diff": 0.8659416458309797,
+      "ci_lo": 0.3945816410258127,
+      "ci_hi": 1.3667410927639772,
+      "n_mazes": 60,
+      "a_better_frac": 0.25
+    },
+    "dr+A4 vs dr+B6": {
+      "a": "dr+A4",
+      "b": "dr+B6",
+      "metric": "steps_norm",
+      "a_mean": 2.155355475491706,
+      "b_mean": 2.2691918893244796,
+      "diff": -0.11383641383277349,
+      "ci_lo": -0.4757220940816748,
+      "ci_hi": 0.23755943617448397,
+      "n_mazes": 60,
+      "a_better_frac": 0.18333333333333332
+    },
+    "dr+A4 vs dr+B6+verify": {
+      "a": "dr+A4",
+      "b": "dr+B6+verify",
+      "metric": "steps_norm",
+      "a_mean": 2.155355475491706,
+      "b_mean": 2.302166856946693,
+      "diff": -0.14681138145498718,
+      "ci_lo": -0.5541756516652611,
+      "ci_hi": 0.25879491951295697,
+      "n_mazes": 60,
+      "a_better_frac": 0.25
+    },
+    "dr+A4+verify vs dr": {
+      "a": "dr+A4+verify",
+      "b": "dr",
+      "metric": "steps_norm",
+      "a_mean": 2.29444934718025,
+      "b_mean": 1.9156525165222669,
+      "diff": 0.3787968306579837,
+      "ci_lo": -0.13202802030857597,
+      "ci_hi": 0.9361667611763341,
+      "n_mazes": 60,
+      "a_better_frac": 0.35
+    },
+    "dr+A4+verify vs vo": {
+      "a": "dr+A4+verify",
+      "b": "vo",
+      "metric": "steps_norm",
+      "a_mean": 2.29444934718025,
+      "b_mean": 1.2894138296607267,
+      "diff": 1.0050355175195242,
+      "ci_lo": 0.49870540620618264,
+      "ci_hi": 1.5434001883600064,
+      "n_mazes": 60,
+      "a_better_frac": 0.23333333333333334
+    },
+    "dr+A4+verify vs dr+B6": {
+      "a": "dr+A4+verify",
+      "b": "dr+B6",
+      "metric": "steps_norm",
+      "a_mean": 2.29444934718025,
+      "b_mean": 2.2691918893244796,
+      "diff": 0.025257457855771145,
+      "ci_lo": -0.38968674591923497,
+      "ci_hi": 0.43086613276250396,
+      "n_mazes": 60,
+      "a_better_frac": 0.18333333333333332
+    },
+    "dr+A4+verify vs dr+B6+verify": {
+      "a": "dr+A4+verify",
+      "b": "dr+B6+verify",
+      "metric": "steps_norm",
+      "a_mean": 2.29444934718025,
+      "b_mean": 2.302166856946693,
+      "diff": -0.007717509766442602,
+      "ci_lo": -0.4226325880243706,
+      "ci_hi": 0.3993468722626406,
+      "n_mazes": 60,
+      "a_better_frac": 0.18333333333333332
+    }
+  }
+}
